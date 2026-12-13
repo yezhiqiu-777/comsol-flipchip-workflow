@@ -1,0 +1,5 @@
+{
+  "extends": "baseline.json",
+  "case_id": "substrate_06mm",
+  "geometry": {"substrate_thickness": "0.6[mm]"}
+}

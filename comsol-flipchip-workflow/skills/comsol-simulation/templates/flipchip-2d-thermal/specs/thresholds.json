@@ -1,0 +1,86 @@
+{
+  "profile": "generic_v1",
+  "project": "flipchip_native",
+  "pack": "pack01",
+  "level": 3,
+  "engine": "matlab",
+  "terminal": "“稳态求解器 1” --------------------------------------------->",
+  "floor_um": 0.05,
+  "relative": 0.05,
+  "zero_um": 0.001,
+  "required": [
+    "displacement_profile.csv",
+    "vv_record.csv",
+    "zero_load_check.json",
+    "mesh_convergence.csv",
+    "displacement_samples.csv",
+    "run_manifest.json",
+    "solver_fine.log",
+    "solver_coarse.log",
+    "solver_zeroload.log"
+  ],
+  "selections": {
+    "sel_substrate": 1,
+    "sel_die": 1,
+    "sel_solder": 5,
+    "sel_underfill": 6,
+    "mat_substrate -> sel_substrate": 1,
+    "mat_die -> sel_die": 1,
+    "mat_solder -> sel_solder": 5,
+    "mat_underfill -> sel_underfill": 6,
+    "solid (SolidMechanics, PlaneStress)": 13,
+    "solid/lemm1 (LinearElasticModel)": 13,
+    "solid/lemm1/te_substrate -> sel_substrate": 1,
+    "solid/lemm1/te_die -> sel_die": 1,
+    "solid/lemm1/te_solder -> sel_solder": 5,
+    "solid/lemm1/te_underfill -> sel_underfill": 6,
+    "solid/left_clamp -> sel_left_clamp": 1,
+    "mesh1/size_thin -> sel_thin_layers": 12,
+    "sel_left_clamp": 1
+  },
+  "target": -100,
+  "residual_limit": 1e-09,
+  "observables": [
+    "chord_um",
+    "zero_um",
+    "delta_um"
+  ],
+  "bindings": [
+    [
+      "sel_substrate",
+      "mat_substrate -> sel_substrate"
+    ],
+    [
+      "sel_substrate",
+      "solid/lemm1/te_substrate -> sel_substrate"
+    ],
+    [
+      "sel_die",
+      "mat_die -> sel_die"
+    ],
+    [
+      "sel_die",
+      "solid/lemm1/te_die -> sel_die"
+    ],
+    [
+      "sel_solder",
+      "mat_solder -> sel_solder"
+    ],
+    [
+      "sel_solder",
+      "solid/lemm1/te_solder -> sel_solder"
+    ],
+    [
+      "sel_underfill",
+      "mat_underfill -> sel_underfill"
+    ],
+    [
+      "sel_underfill",
+      "solid/lemm1/te_underfill -> sel_underfill"
+    ],
+    [
+      "sel_left_clamp",
+      "solid/left_clamp -> sel_left_clamp"
+    ]
+  ]
+}
